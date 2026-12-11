@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-080117-AD86-SecondDerivativeRecurrenceLinkingCoefficientSequencesOfDifferen",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "With $C_q$ and $A_{q,e}(n)=(2n)!\\,[t^{2n}]C_q(t)^e$ as in the main theorem, for all $q\\ge1$, $e\\ge0$, $n\\ge0$: $A_{q,e}(n+1)=e(e+q)\\,A_{q,e+2q}(n)-e(e+q-1)\\,A_{q,e+2q-2}(n)$. For $q=3$ this reads $A_{3,e}(n)=e(e+3)A_{3,e+6}(n-1)-e(e+2)A_{3,e+4}(n-1)$ for $n\\ge1$.",
+          "title": "Second-derivative recurrence linking coefficient sequences of different exponents",
+          "value": "It gives an explicit linear recurrence linking the sequences for different exponents, generalizing a recurrence recorded on OEIS for flow exponent three.\n\nUsing the derivation that sends the first variable to the product of the second variable with the power of the first variable whose exponent is the flow exponent, and sends the second variable to the power of the first variable whose exponent is one more than the flow exponent, together with the relation that the square of the second variable equals the square of the first variable minus one, one computes that applying the derivation twice to the power of the first variable with a given exponent gives a combination of two powers of the first variable: the power whose exponent exceeds the given one by twice the flow exponent, with coefficient the given exponent times the sum of the given exponent and the flow exponent, minus the power whose exponent exceeds the given one by twice the flow exponent minus two, with coefficient the given exponent times one less than that sum. Since each term of a sequence is the evaluation of the derivation, iterated twice the index many times, applied to the corresponding power of the first variable, applying that iterate to this identity and evaluating gives the recurrence."
+        },
+        "zh": {
+          "statement": "设 $C_q$ 与 $A_{q,e}(n)=(2n)!\\,[t^{2n}]C_q(t)^e$ 同主定理。对所有 $q\\ge1$、$e\\ge0$、$n\\ge0$:$A_{q,e}(n+1)=e(e+q)\\,A_{q,e+2q}(n)-e(e+q-1)\\,A_{q,e+2q-2}(n)$。当 $q=3$ 时,即对 $n\\ge1$ 有 $A_{3,e}(n)=e(e+3)A_{3,e+6}(n-1)-e(e+2)A_{3,e+4}(n-1)$。",
+          "title": "联系不同指数系数序列的二阶导数递推",
+          "value": "它给出了联系不同指数的序列之间的显式线性递推,推广了 OEIS 上记录的流指数为三时的递推。\n\n利用把第一个变量映为其流指数次幂与第二个变量之积、把第二个变量映为第一个变量的流指数加一次幂的导子,以及第二个变量的平方等于第一个变量的平方减一这一关系,可算出:对第一个变量的某个幂次作用两次导子,得到第一个变量的两个幂次的组合,即次数比原次数高出流指数两倍的幂,系数为原次数与“原次数加流指数”之积,减去次数比原次数高出“流指数的两倍减二”的幂,系数为原次数与“原次数加流指数减一”之积。由于序列的每一项等于将该导子迭代指标的两倍次后作用于第一个变量的相应幂次再求值,对该恒等式作用此迭代并求值即得递推。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 284, 286–287",
+        "path": "README.md",
+        "prior_credit": "Haobo Ma and Wenlin Zhang (this note). The recurrence for flow exponent three was recorded by Seiichi Manyama on OEIS (14 April 2026).",
+        "revision": "27b97b1910feb3111e8fd3c3355454318133e931",
+        "sha256": "aa113f9cbc2066d18e35a55fa96a106bd646ca111c41447a4bdf1eed0ec3e033"
+      },
+      "state": "preparing",
+      "target_digest": "410e81ae2657b72c29090ebe5b298d768b49e5589bd21e8e96eb70fd2f7e904b"
+    }
+  }
 }
