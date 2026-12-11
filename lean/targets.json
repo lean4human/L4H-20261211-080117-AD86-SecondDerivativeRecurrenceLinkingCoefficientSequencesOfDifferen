@@ -24,6 +24,30 @@
           "value": "它给出了联系不同指数的序列之间的显式线性递推,推广了 OEIS 上记录的流指数为三时的递推。\n\n利用把第一个变量映为其流指数次幂与第二个变量之积、把第二个变量映为第一个变量的流指数加一次幂的导子,以及第二个变量的平方等于第一个变量的平方减一这一关系,可算出:对第一个变量的某个幂次作用两次导子,得到第一个变量的两个幂次的组合,即次数比原次数高出流指数两倍的幂,系数为原次数与“原次数加流指数”之积,减去次数比原次数高出“流指数的两倍减二”的幂,系数为原次数与“原次数加流指数减一”之积。由于序列的每一项等于将该导子迭代指标的两倍次后作用于第一个变量的相应幂次再求值,对该恒等式作用此迭代并求值即得递推。"
         }
       },
+      "review": {
+        "boundary_cases": "$e=0$: both sides vanish (included). $n=0$ included.",
+        "correspondence": {
+          "conclusion": "$A_{q,e}(n+1)=e(e+q)A_{q,e+2q}(n)-e(e+q-1)A_{q,e+2q-2}(n)$; for $q=3$ this is Manyama's recurrence $A_{3,e}(n)=e(e+3)A_{3,e+6}(n-1)-e(e+2)A_{3,e+4}(n-1)$.",
+          "correspondence": "I checked the identity by hand: D c^e = e c^{e+q-1}s, and D^2 c^e = e(e+q-1)c^{e+2q-2}s^2 + e c^{e+2q}. Substituting s^2 = c^2 − 1 gives the displayed formula. Applying ev∘D^{2n} gives the Lean equation `balaA C e (n+1) = e(e+q) balaA C (e+2q) n − e(e+q−1) balaA C (e+2q−2) n`. The coefficients are computed in ℚ, and `e + 2*q - 2` is an exact ℕ subtraction because q ≥ 1. Shifting n−1 to n+1 avoids subtraction without changing the content.",
+          "definitions": "$C_q,S_q,A_{q,e}$ as in c1; $D$ is the derivation of $\\mathbb Z[c,s]$ with $D(c)=c^qs$, $D(s)=c^{q+1}$, and $A_{q,e}(n)=\\operatorname{ev}(D^{2n}c^e)$.",
+          "hypotheses": "$C_q,S_q$ solve the defining system.",
+          "reviewer": "site-review-ZVXHsKXICUGVaEsiy171ajIX5UXgvPlah6YAC3UIRrI",
+          "scope": "Original curated target direct-838fd96cf92d681255e13585 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "With $C_q$ and $A_{q,e}(n)=(2n)!\\,[t^{2n}]C_q(t)^e$ as in the main theorem, for all $q\\ge1$, $e\\ge0$, $n\\ge0$: $A_{q,e}(n+1)=e(e+q)\\,A_{q,e+2q}(n)-e(e+q-1)\\,A_{q,e+2q-2}(n)$. For $q=3$ this reads $A_{3,e}(n)=e(e+3)A_{3,e+6}(n-1)-e(e+2)A_{3,e+4}(n-1)$ for $n\\ge1$."
+        },
+        "dependencies": "The identity $D^2c^e=e(e+q)c^{e+2q}-e(e+q-1)c^{e+2q-2}$ using $s^2=c^2-1$, and $A_{q,e}(n)=\\operatorname{ev}(D^{2n}c^e)$.",
+        "domains": "$q\\ge1$, $e\\ge0$, $n\\ge0$ integers.",
+        "evidence": {
+          "audit_sha256": "bd67a3839094a29b1747f8c71c80ae1930d9c166b06bfad16ecb3d60b4edfaac",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fd9aa7f8ee64a6d90ca524d284b957294987005207a3982ba0d8bc32b973853a"
+        },
+        "nonvacuity": "The system has a solution; for $q=3$ this recovers the recurrence recorded by S. Manyama on A281181, A281183, A281184.",
+        "preparer": "site-publication-27b97b1910feb3111e8fd3c3355454318133e931",
+        "reviewer": "site-review-ZVXHsKXICUGVaEsiy171ajIX5UXgvPlah6YAC3UIRrI",
+        "source_sha256": "aa113f9cbc2066d18e35a55fa96a106bd646ca111c41447a4bdf1eed0ec3e033",
+        "target_digest": "410e81ae2657b72c29090ebe5b298d768b49e5589bd21e8e96eb70fd2f7e904b"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "27b97b1910feb3111e8fd3c3355454318133e931",
         "sha256": "aa113f9cbc2066d18e35a55fa96a106bd646ca111c41447a4bdf1eed0ec3e033"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "410e81ae2657b72c29090ebe5b298d768b49e5589bd21e8e96eb70fd2f7e904b"
     }
   }
