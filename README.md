@@ -1,3 +1,19 @@
+# Second-derivative recurrence linking coefficient sequences of different exponents
+
+## Original statement
+
+With $C_q$ and $A_{q,e}(n)=(2n)!\,[t^{2n}]C_q(t)^e$ as in the main theorem, for all $q\ge1$, $e\ge0$, $n\ge0$: $A_{q,e}(n+1)=e(e+q)\,A_{q,e+2q}(n)-e(e+q-1)\,A_{q,e+2q-2}(n)$. For $q=3$ this reads $A_{3,e}(n)=e(e+3)A_{3,e+6}(n-1)-e(e+2)A_{3,e+4}(n-1)$ for $n\ge1$.
+
+## Source or original work
+
+The cited manuscript, version 3.
+
+## Definitions and assumptions
+
+$C_q,S_q$ solve the defining system.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
